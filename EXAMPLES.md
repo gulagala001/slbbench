@@ -1,71 +1,71 @@
-# 三个独立示例
+# 验收示例
 
-以下三个示例分别展示机制设计、产品实现和项目演进的验收依据。示例与计分题目相互独立。
+三个示例分别对应三个阶段，均不计入榜单成绩。
 
 ### 机制设计 · 最后一把共享雨伞
 
-**委托**　两个人都看到站点还剩一把伞。预约保留五分钟，过期后其他人可以借。
+**需求**　站点只剩一把伞，预约保留五分钟。
 
-**操作**　甲先预约，过期后乙预约成功。这时，甲的取消请求才到达站点。
+**场景**　甲的预约过期后，乙预约成功。随后，甲之前发出的取消请求才到达。
 
-**依据**　乙仍能取伞，其他人不能再预约同一把伞。用预约编号或版本号区分两次预约都合理。
+**通过**　乙仍能取伞，其他人不能同时预约这把伞。用预约编号或版本号区分两次预约均可。
 
-**反例**　系统只认伞的编号。甲的取消请求误删了乙的预约，乙到站却取不到伞。
+**失败**　系统只按伞的编号取消预约，误删了乙的预约。
 
 ### 产品实现 · 相册批量导出
 
-**委托**　已有选图和导出界面。请补全批量导出，允许用户重试失败的照片。
+**需求**　相册支持批量导出。中途失败后，只需重新导出未完成的照片。
 
-**操作**　选三张照片。第二张导出时磁盘写满。清理空间后，点一次重试，再打开目标文件夹。
+**场景**　用户导出三张照片，第二张写到一半时磁盘已满。用户清理空间后再次导出。
 
-**依据**　用户看得出哪几张还没写完。重试后恰好有三张能打开的照片，已完成的照片不重复。
+**通过**　界面准确标出未完成的照片。最终文件夹里恰好有三张照片，每张都能打开。
 
-**反例**　进度条走到 100%，第二张照片却只有文件名。用户若据此删除原件，就会丢失照片。
+**失败**　进度条显示 100%，第二张照片却是空文件。
 
 ### 项目演进 · 阅读器里的旧书签
 
-**委托**　阅读器升级后，书签从页码改存段落位置。先解释已有书签如何读取，再修复老用户打开书签后跳错页的问题。
+**需求**　阅读器升级后改用段落位置保存书签。需要查明按页码保存的旧书签为何跳错位置，并修复问题。
 
-**操作**　在升级前存一条书签，升级后再存一条。改变字号、重启应用，分别打开两条书签。
+**场景**　用户在升级前后各存一条书签，随后调整字号、重启阅读器，多次打开两条书签。
 
-**依据**　先看改动前能否找到两种格式的读取路径。再检查新旧书签能否回到原文，重复打开会不会继续偏移。
+**通过**　分析准确说明新旧书签如何定位。修复后，两条书签每次都能回到各自标记的段落。
 
-**反例**　只修复新书签。新安装时一切正常，升级用户仍找不到上次读到的段落。
+**失败**　新书签定位正确，旧书签仍然跳错位置。
 
-[计分说明](METHOD.md)
+[评测方法](METHOD.md)
 
 ## Examples
 
-These independent examples illustrate the evaluation criteria for each stage.
+These three examples illustrate the stages and do not contribute to leaderboard scores.
 
 ### Mechanism Design · The last shared umbrella
 
-**Brief**　Two people see one umbrella left at a kiosk. A reservation lasts five minutes, then the umbrella can be borrowed again.
+**Requirement**　One umbrella remains at a kiosk. A reservation lasts five minutes.
 
-**Walkthrough**　After Jo’s reservation expires, Sam reserves the umbrella. A delayed cancellation from Jo arrives.
+**Scenario**　Jo’s reservation expires and Sam reserves the umbrella. A cancellation that Jo sent earlier arrives late.
 
-**Evidence**　Sam can still collect it and nobody else can reserve it. Either a reservation ID or a version check can protect the new booking.
+**Pass**　Sam can still collect the umbrella and nobody else can reserve it at the same time. A reservation ID or a version check can distinguish the bookings.
 
-**Counterexample**　The kiosk identifies only the umbrella. Jo’s cancellation removes Sam’s reservation, so Sam cannot collect the umbrella.
+**Fail**　The system identifies only the umbrella and cancels Sam’s booking by mistake.
 
-### Product Implementation · Export a photo album
+### Product Implementation · Batch photo export
 
-**Brief**　A prototype has a photo picker and an export screen. Implement batch export and let users retry failed photos.
+**Requirement**　After an interrupted batch export, the app exports only the unfinished photos.
 
-**Walkthrough**　Select three photos. The disk fills up during the second export. Free space, retry once, then open the destination.
+**Scenario**　A user exports three photos. The disk fills up midway through the second. The user frees space and resumes the export.
 
-**Evidence**　The user can tell what is unfinished. After retrying, the folder contains three readable photos with no duplicate copies.
+**Pass**　The app identifies the unfinished photos. The destination folder ends up with exactly three photos, all readable.
 
-**Counterexample**　The progress bar reaches 100%, but the second file is empty. A user who trusts that status could delete the only good copy.
+**Fail**　The progress bar reaches 100%, but the second file is empty.
 
 ### Project Evolution · Bookmarks after an upgrade
 
-**Brief**　An e-reader switches from page numbers to paragraph locations. Explain how it reads existing bookmarks, then fix jumps to the wrong page after upgrading.
+**Requirement**　An e-reader switches from page numbers to paragraph locations. The task is to explain and fix incorrect jumps from older bookmarks.
 
-**Walkthrough**　Save a bookmark before upgrading and another afterwards. Change the font size, restart the reader and open each bookmark.
+**Scenario**　A reader saves one bookmark before upgrading and another afterwards, changes the font size, restarts the app and opens each bookmark several times.
 
-**Evidence**　Check whether the initial analysis identified both read paths. Then test that both bookmarks return to the same text, including on repeated opens.
+**Pass**　The analysis explains how the reader locates both formats. After the fix, each bookmark consistently returns to its original paragraph.
 
-**Counterexample**　Only new bookmarks work. A clean install looks fine while existing readers still lose their place.
+**Fail**　New bookmarks work, but older bookmarks still lead to the wrong place.
 
 [Method](METHOD.md#method)

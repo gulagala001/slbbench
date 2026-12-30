@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "When citing a result, add its release date, exact model and agent setup, and a link to the dated record."
+message: "For individual results, include the benchmark version, model, agent, reasoning setting and result URL."
 title: "StateLogic-Bench: Evaluating coding agents on software state and user outcomes"
 type: software
 authors:
