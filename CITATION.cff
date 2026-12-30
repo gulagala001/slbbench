@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "When citing a result, add its release date, exact model and agent setup, and a link to the dated record."
+title: "StateLogic-Bench: Evaluating coding agents on software state and user outcomes"
+type: software
+authors:
+  - name: "gulagala001"
+version: "1.0"
+url: "https://slbbench.com/"
